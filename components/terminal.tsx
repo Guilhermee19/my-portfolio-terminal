@@ -120,7 +120,8 @@ const FULL_LIST: Line[] = [
   { t: "  creeper  →  não digite. sério.", k: "dim" },
   { t: "" },
   { t: "FERIADOS  (até recarregar a página)", k: "hi" },
-  { t: "  halloween · natal · anonovo  →  de novo para desligar", k: "dim" },
+  { t: "  halloween · natal · anonovo · pascoa", k: "dim" },
+  { t: "  nerd · programador · futuro  →  de novo para desligar", k: "dim" },
   { t: "" },
   { t: "REFERÊNCIAS GEEK", k: "hi" },
   {
@@ -222,7 +223,7 @@ const FILES: Record<string, Line[]> = {
       k: "hi",
     },
     {
-      t: "   feriados: halloween · natal · anonovo",
+      t: "   feriados: halloween · natal · anonovo · pascoa · nerd · programador · futuro",
       k: "hi",
     },
   ],

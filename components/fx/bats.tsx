@@ -1,6 +1,6 @@
 "use client";
 
-import { usePixelCanvas, type PixelFrame } from "./use-pixel-canvas";
+import { drawSprite, usePixelCanvas, type PixelFrame } from "./use-pixel-canvas";
 
 const WINGS_UP = [
   "#.........#",
@@ -50,13 +50,7 @@ function createScene(): PixelFrame {
         bat.fy * height + Math.sin(time * bat.rate + bat.phase) * bat.wave,
       );
       const rows = Math.sin(time * bat.flap + bat.phase) > 0 ? WINGS_UP : WINGS_DOWN;
-      ctx.fillStyle = bat.color;
-      rows.forEach((row, ry) => {
-        for (let rx = 0; rx < row.length; rx++) {
-          if (row[rx] === "#")
-            ctx.fillRect(x + rx * bat.size, y + ry * bat.size, bat.size, bat.size);
-        }
-      });
+      drawSprite(ctx, rows, x, y, { "#": bat.color }, bat.size);
     }
   };
 }

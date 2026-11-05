@@ -67,6 +67,7 @@ export default function Modal({
             transition={{ duration: 0.22, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
+            data-decrypt
             aria-modal="true"
             aria-label={label}
             /* sem .panel: o gradiente dela sobrescreveria o fundo opaco */

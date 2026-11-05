@@ -140,10 +140,12 @@ script inline do `layout.tsx`, então não tem flash):
 - `help`, `ls`, `cat <arquivo>` (tem um `.segredo`), `whoami`, `history`, `projetos`, `certificados`, `contato`
 - `theme <cor>` — repinta o **site inteiro**; só `--color-grn` muda, o resto da paleta
   deriva dela via `color-mix` no `globals.css`.
-- `halloween`, `natal`, `anonovo` — temas de feriado com efeito animado (`components/fx/`).
+- `halloween`, `natal`, `anonovo`, `pascoa`, `nerd`, `programador`, `futuro` — temas de feriado com efeito animado (`components/fx/`).
   Valem até recarregar a página; o mesmo comando desliga. Na época, a intro do terminal dá a
   pista (`lib/holidays.ts`). A neve é o PixelSnow do [React Bits](https://reactbits.dev),
   sob licença MIT + Commons Clause (aviso no topo de `components/fx/pixel-snow.tsx`).
+  No `programador`, os textos do site decifram ao entrar na tela e embaralham com o mouse
+  em cima (`use-decrypt-text.ts`); terminal, jogos e telas cheias ficam de fora.
 - `hello world`, `marvel`, `jarvis`, `404`, `bug`, `hack`, `matrix`, `konami`
 - front: `!important`, `z-index`, `center`, `undefined`, `nan`, `console.log`, `hydration`
 - back: `sql`, `docker`, `k8s`, `cache`, `regex`, `deploy`, `env`, `chmod 777`, `vim`, `500`

@@ -9,6 +9,56 @@ export type PixelFrame = (
   dt: number,
 ) => void;
 
+/** Desenha um sprite em texto: cada caractere busca a cor no palette; o resto é vazio. */
+export function drawSprite(
+  ctx: CanvasRenderingContext2D,
+  rows: readonly string[],
+  x: number,
+  y: number,
+  palette: Record<string, string>,
+  size = 1,
+) {
+  rows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) {
+      const color = palette[row[rx]];
+      if (!color) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(x + rx * size, y + ry * size, size, size);
+    }
+  });
+}
+
+/** Fonte 3x5 só com os caracteres que os efeitos escrevem. */
+export const GLYPHS: Record<string, readonly string[]> = {
+  "0": ["###", "#.#", "#.#", "#.#", "###"],
+  "1": [".#.", "##.", ".#.", ".#.", "###"],
+  "2": ["###", "..#", "###", "#..", "###"],
+  "4": ["#.#", "#.#", "###", "..#", "..#"],
+  "3": ["###", "..#", "###", "..#", "###"],
+  "5": ["###", "#..", "###", "..#", "###"],
+  "6": ["###", "#..", "###", "#.#", "###"],
+  "7": ["###", "..#", "..#", "..#", "..#"],
+  "8": ["###", "#.#", "###", "#.#", "###"],
+  "9": ["###", "#.#", "###", "..#", "###"],
+  M: ["#.#", "###", "###", "#.#", "#.#"],
+  P: ["###", "#.#", "###", "#..", "#.."],
+  H: ["#.#", "#.#", "###", "#.#", "#.#"],
+};
+
+export function drawText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  color: string,
+  size = 1,
+) {
+  [...text].forEach((ch, i) => {
+    const glyph = GLYPHS[ch];
+    if (glyph) drawSprite(ctx, glyph, x + i * 4 * size, y, { "#": color }, size);
+  });
+}
+
 /** Passos simulados antes do quadro único de quem pediu menos movimento. */
 const STILL_STEPS = 90;
 
