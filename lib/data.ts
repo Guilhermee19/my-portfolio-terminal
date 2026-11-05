@@ -55,19 +55,19 @@ export const stack: StackGroup[] = [
     id: "GRP.Ø1",
     label: "USO DIÁRIO",
     note: "o que eu abro todo dia",
-    items: ["TYPESCRIPT", "ANGULAR", "SASS / TAILWIND", "GIT"],
+    items: ["TYPESCRIPT", "REACT / NEXT", "SASS / TAILWIND", "GIT"],
   },
   {
     id: "GRP.Ø2",
     label: "FREQUENTE",
     note: "entra em quase todo projeto",
-    items: ["REACT / NEXT", "NODE", "TAURI", "GSAP"],
+    items: ["ANGULAR", "NODE", "DJANGO", "PYTHON", "TAURI", "GSAP"],
   },
   {
     id: "GRP.Ø3",
     label: "EXPLORANDO",
     note: "onde eu ainda estou aprendendo",
-    items: ["THREE.JS / WEBGL", "DJANGO", "PYTHON"],
+    items: ["THREE.JS / WEBGL", "SHOPIFY"],
   },
 ];
 

@@ -20,6 +20,13 @@ import VSCode from "@/components/vscode";
 import Creeper from "@/components/creeper";
 import Lost from "@/components/lost";
 import { REFS } from "@/lib/refs";
+import {
+  HOLIDAY_ALIASES,
+  HOLIDAYS,
+  holidayFor,
+  type HolidayId,
+} from "@/lib/holidays";
+import HolidayFx from "@/components/fx/holiday-fx";
 
 type Fx = null | "404" | "bug" | "shutdown";
 
@@ -111,6 +118,9 @@ const FULL_LIST: Line[] = [
   { t: "  404 · bug · matrix (escolha a pílula) · shutdown", k: "dim" },
   { t: "  gohorse / xgh  →  a metodologia · code .  →  o editor", k: "dim" },
   { t: "  creeper  →  não digite. sério.", k: "dim" },
+  { t: "" },
+  { t: "FERIADOS  (até recarregar a página)", k: "hi" },
+  { t: "  halloween · natal · anonovo  →  de novo para desligar", k: "dim" },
   { t: "" },
   { t: "REFERÊNCIAS GEEK", k: "hi" },
   {
@@ -209,6 +219,10 @@ const FILES: Record<string, Line[]> = {
     },
     {
       t: "   e ainda: git · stackoverflow · tabs · python · 500 · coffee · sudo",
+      k: "hi",
+    },
+    {
+      t: "   feriados: halloween · natal · anonovo",
       k: "hi",
     },
   ],
@@ -447,6 +461,9 @@ export default function Terminal() {
   const [screen, setScreen] = useState<
     null | "matrix" | "gohorse" | "code" | "creeper" | "lost"
   >(null);
+  const [holiday, setHoliday] = useState<HolidayId | null>(null);
+  const holidayRef = useRef<HolidayId | null>(null);
+  holidayRef.current = holiday;
   const busyRef = useRef(false);
   // enquanto uma tela cheia estiver aberta, o `~` global fica quieto
   busyRef.current = game !== null || screen !== null;
@@ -522,10 +539,14 @@ export default function Terminal() {
   }, []);
 
   const boot = useCallback(() => {
+    const season = holidayFor(new Date());
     typeOut([
       { t: "GUI_TERM v1.3 — console de manutenção", k: "hi" },
       { t: `sessão iniciada · ${profile.handle}`, k: "dim" },
       { t: "digite `help` para ver o que dá pra fazer aqui.", k: "dim" },
+      ...(season && season !== holidayRef.current
+        ? [{ t: HOLIDAYS[season].hint, k: "dim" as const }]
+        : []),
       { t: "" },
     ]);
   }, [typeOut]);
@@ -610,6 +631,16 @@ export default function Terminal() {
     // piadas de dev: mesma regra de lookup
     const quip = QUIPS[full] ?? QUIPS[c];
     if (quip) return stream(quip, 260);
+
+    // feriados: o mesmo comando liga e desliga; outro feriado troca direto
+    const nextHoliday = HOLIDAY_ALIASES.get(full) ?? HOLIDAY_ALIASES.get(c);
+    if (nextHoliday) {
+      const turningOff = holiday === nextHoliday;
+      if (turningOff) clearHolidayPalette();
+      else applyHolidayPalette(nextHoliday);
+      setHoliday(turningOff ? null : nextHoliday);
+      return push(HOLIDAYS[nextHoliday][turningOff ? "off" : "on"]);
+    }
 
     switch (c) {
       case "":
@@ -885,6 +916,10 @@ export default function Terminal() {
           return push([
             { t: `theme: "${arg}" não existe. tente \`theme list\``, k: "err" },
           ]);
+        if (holiday) {
+          clearHolidayPalette();
+          setHoliday(null);
+        }
         applyTheme(arg);
         return push([
           { t: `fósforo recalibrado → ${arg.toUpperCase()} (${hex})`, k: "ok" },
@@ -1286,6 +1321,7 @@ export default function Terminal() {
       )}
 
       <FxScreen fx={fx} onDismiss={() => setFx(null)} />
+      <HolidayFx holiday={holiday} />
     </>
   );
 }
@@ -1296,6 +1332,27 @@ export function applyTheme(name: string) {
   document.documentElement.style.setProperty("--color-grn", hex);
   try {
     localStorage.setItem("theme", name);
+  } catch {}
+}
+
+/** Paleta de feriado: nada vai para o storage, então recarregar a página encerra o tema. */
+function applyHolidayPalette(id: HolidayId) {
+  const { grn, bg, bg2 } = HOLIDAYS[id];
+  const { style } = document.documentElement;
+  style.setProperty("--color-grn", grn);
+  style.setProperty("--color-bg", bg);
+  style.setProperty("--color-bg-2", bg2);
+}
+
+/** Volta para o CSS base e reaplica a cor que o visitante escolheu com `theme`. */
+function clearHolidayPalette() {
+  const { style } = document.documentElement;
+  style.removeProperty("--color-grn");
+  style.removeProperty("--color-bg");
+  style.removeProperty("--color-bg-2");
+  try {
+    const saved = THEMES[localStorage.getItem("theme") ?? ""];
+    if (saved) style.setProperty("--color-grn", saved);
   } catch {}
 }
 

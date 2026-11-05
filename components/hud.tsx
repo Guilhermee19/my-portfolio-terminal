@@ -30,11 +30,15 @@ export function TopBar() {
     damping: 30,
     mass: 0.3,
   });
-  const [clock, setClock] = useState("--:--:--");
+  const [clock, setClock] = useState("--/--/---- · --:--:--");
 
   useEffect(() => {
-    const tick = () =>
-      setClock(new Date().toLocaleTimeString("pt-BR", { hour12: false }));
+    const tick = () => {
+      const now = new Date();
+      const date = now.toLocaleDateString("pt-BR");
+      const time = now.toLocaleTimeString("pt-BR", { hour12: false });
+      setClock(`${date} · ${time}`);
+    };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
