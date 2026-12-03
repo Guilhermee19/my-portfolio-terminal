@@ -237,7 +237,7 @@ export const projects: Project[] = [
     desc: "Marcar os filmes e séries que já assistiu, os que quer assistir e os que está assistindo no momento.",
     tech: ["REACT"],
     year: "2024",
-    href: "https://my-queue-pad.vercel.app/",
+    href: "https://cinetracker.iamgui.dev/",
     status: "ONLINE",
     role: "PROJETO PESSOAL",
     about: [
