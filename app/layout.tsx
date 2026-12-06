@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { profile, THEMES } from "@/lib/data";
 import "./globals.css";
 
@@ -51,6 +52,8 @@ export default function RootLayout({
       </head>
       <body className="relative min-h-dvh">
         {children}
+        {/* analytics do hub.iamgui.dev (sem cookies) */}
+        <Script src="https://hub.iamgui.dev/t.js" data-key="683476b47c654571db" strategy="afterInteractive" />
         {/* overlays do CRT — decorativos, fora do fluxo e do foco */}
         <div
           aria-hidden
