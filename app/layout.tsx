@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
   },
+  // AdSense: o domínio raiz verifica a conta para os subdomínios (assets.iamgui.dev). Sem anúncios aqui.
+  other: { "google-adsense-account": "ca-pub-7471699067461249" },
 };
 
 export const viewport: Viewport = {
